@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "puppeteer-core": "^26.1.0",
+    "surge": "^0.59.0"
+  }
+}

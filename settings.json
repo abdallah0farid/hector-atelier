@@ -1,0 +1,15 @@
+{
+  "members": {
+    "earnPer100": 1,
+    "redeemValue": 1,
+    "thresholds": {
+      "member": 0,
+      "premium": 180,
+      "elite": 450
+    }
+  },
+  "referral": {
+    "rewardPoints": 0,
+    "friendDiscount": 10
+  }
+}

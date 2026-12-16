@@ -1,0 +1,84 @@
+{
+  "nocturne-oversized-hoodie": [
+    {
+      "file": "33167544-plate1.webp",
+      "w": 790,
+      "h": 988,
+      "key": "texture"
+    },
+    {
+      "file": "33167544-plate2.webp",
+      "w": 497,
+      "h": 621,
+      "key": "pocket"
+    }
+  ],
+  "indigo-denim-jacket": [
+    {
+      "file": "16428734-plate1.webp",
+      "w": 499,
+      "h": 624,
+      "key": "stitch"
+    },
+    {
+      "file": "16428734-plate2.webp",
+      "w": 525,
+      "h": 656,
+      "key": "pocket"
+    }
+  ],
+  "lumen-wide-trousers": [
+    {
+      "file": "31679358-plate1.webp",
+      "w": 548,
+      "h": 685,
+      "key": "front_seam"
+    }
+  ],
+  "ashby-briefcase": [
+    {
+      "file": "10973347-plate1.webp",
+      "w": 677,
+      "h": 846,
+      "key": "buckle"
+    }
+  ],
+  "tailored-casual-blazer": [
+    {
+      "file": "13094146-plate1.webp",
+      "w": 711,
+      "h": 889,
+      "key": "pocket"
+    }
+  ],
+  "oxford-oxford-shirt": [
+    {
+      "file": "22441291-plate1.webp",
+      "w": 484,
+      "h": 605,
+      "key": "placket"
+    }
+  ],
+  "coast-linen-shirt": [
+    {
+      "file": "22441297-plate1.webp",
+      "w": 463,
+      "h": 579,
+      "key": "collar_seam"
+    },
+    {
+      "file": "22441297-plate2.webp",
+      "w": 651,
+      "h": 814,
+      "key": "placket"
+    }
+  ],
+  "ranger-messenger-bag": [
+    {
+      "file": "22432986-plate1.webp",
+      "w": 686,
+      "h": 858,
+      "key": "zipper"
+    }
+  ]
+}

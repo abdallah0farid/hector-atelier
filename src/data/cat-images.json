@@ -1,0 +1,30 @@
+{
+ "hoodies": {
+  "slug": "essential-pullover-hoodie",
+  "id": "20248582"
+ },
+ "sweatshirts": {
+  "slug": "monogram-embroidered-sweatshirt",
+  "id": "8499301"
+ },
+ "jackets": {
+  "slug": "camden-wool-coat",
+  "id": "17842463"
+ },
+ "shirts": {
+  "slug": "coast-linen-shirt",
+  "id": "22441297"
+ },
+ "pants": {
+  "slug": "linen-drawstring-linen-pants",
+  "id": "35568696"
+ },
+ "sneakers": {
+  "slug": "bleu-court-sneaker",
+  "id": "27063095"
+ },
+ "accessories": {
+  "slug": "halden-leather-satchel",
+  "id": "8502477"
+ }
+}

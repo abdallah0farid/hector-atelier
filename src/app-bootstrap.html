@@ -1,0 +1,40 @@
+<script>
+(()=>{
+  if('serviceWorker' in navigator) try { navigator.serviceWorker.getRegistration('/').then(r=>r?.update()).catch(()=>{}); }catch{}
+  const release=document.documentElement.dataset.release;
+  const modulePath=`/assets/releases/${release}/app.mjs`;
+  const url=new URL(location.href);
+  const key='ha.startRetry';
+  const english=url.searchParams.get('lang')==='en';
+  const get=()=>{try{return sessionStorage.getItem(key);}catch{return null;}};
+  const set=(value)=>{try{value===null?sessionStorage.removeItem(key):sessionStorage.setItem(key,value);}catch{}};
+  const recovery=url.searchParams.get('_ha_retry');
+  function showFailure(){
+    const banner=document.querySelector('#boot-recovery');
+    if(!banner)return;
+    banner.lang=english?'en':'ar';banner.dir=english?'ltr':'rtl';
+    banner.querySelector('[data-recovery-message]').textContent=english?'The shop did not finish loading. You can retry or open the catalogue.':'تحميل المتجر ما كملش. جرّب تاني أو افتح الكتالوج.';
+    banner.querySelector('[data-recovery-retry]').textContent=english?'Try again':'جرّب تاني';
+    banner.querySelector('[data-recovery-shop]').textContent=english?'Open catalogue':'افتح الكتالوج';
+    banner.hidden=false;
+  }
+  document.querySelector('[data-recovery-retry]').addEventListener('click',()=>{set(null);url.searchParams.set('_ha_retry',String(Date.now()));location.replace(url);});
+  const run=async(path)=>{const module=await import(path); await module.boot();};
+  run(modulePath).catch(async first=>{
+    console.error('[HECTOR bootstrap]',String(first));
+    try{
+      if(!recovery && first instanceof TypeError && String(first.message).toLowerCase().includes('module')) {
+        await run(`${modulePath}?retry=${Date.now()}`); return;
+      }
+    }catch(second){ console.error('[HECTOR retry]',String(second)); }
+    if (!recovery && get()!==release && navigator.onLine) {
+      set(release);url.searchParams.set('_ha_retry',String(Date.now()));location.replace(url);return;
+    }
+    showFailure();
+  }).then(()=>{
+    if(!document.querySelector('#site-header'))return;
+    set(null);
+    if(recovery){url.searchParams.delete('_ha_retry');history.replaceState(history.state,'',url);}
+  });
+})();
+</script>
