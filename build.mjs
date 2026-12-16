@@ -12,7 +12,7 @@ const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/images.json'
 
 const checkedPlates = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/plates.json'), 'utf8'));
 
-const SITE = 'https://hector-atelier.surge.sh';
+const SITE = 'https://hector-atelier.pages.dev';
 
 /* Owner settings exported from the store console. The file is optional: when a
    block is absent the built-in sample numbers stay in place. */

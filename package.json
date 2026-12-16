@@ -1,6 +1,9 @@
 {
-  "dependencies": {
-    "puppeteer-core": "^26.1.0",
-    "surge": "^0.59.0"
+  "name": "hector-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HECTOR ATELIER menswear storefront — static build",
+  "scripts": {
+    "build": "node build.mjs"
   }
 }
