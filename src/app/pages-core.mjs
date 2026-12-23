@@ -23,6 +23,14 @@ export function homePage(ctx) {
     </a>`;
   }).join('');
 
+  /* The heading counts the categories that actually exist, so adding or
+     removing a category can never leave the headline wrong. */
+  const catCount = ctx.categories.length;
+  const catCountWord = {
+    en: { 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' }[catCount] || String(catCount),
+    ar: { 4: 'أربع', 5: 'خمس', 6: 'ست', 7: 'سبع', 8: 'ثماني', 9: 'تسع', 10: 'عشر' }[catCount] || String(catCount),
+  };
+
   const lookCards = looks.slice(0, 3).map((look, i) => `<a class="coll coll--third wm coll--light" href="/edit#${look.key}" data-reveal data-reveal-delay="${i * 60}">
       <span class="coll__media" data-tilt><img src="/assets/img/looks/look-${i + 1}.webp" alt="${L(look)}" loading="lazy"></span>
       <div class="coll__body"><h3>${L(look)}</h3><p>${L(look.note)}</p></div>
@@ -58,7 +66,7 @@ export function homePage(ctx) {
 
     <section class="section wrap">
       <div class="section-head">
-        <div><div class="index">01 — ${L({ en: 'The collection', ar: 'المجموعة' })}</div><h2>${L({ en: 'Eight categories. One standard.', ar: 'تمانية فئات. معيار واحد.' })}</h2></div>
+        <div><div class="index">01 — ${L({ en: 'The collection', ar: 'المجموعة' })}</div><h2>${L({ en: `${catCountWord.en} categories. One standard.`, ar: `${catCountWord.ar} فئات. معيار واحد.` })}</h2></div>
         <p class="aside lede">${L({ en: 'Every piece is cut for a specific fit and documented with real measurements, so you buy once and wear it for years.', ar: 'كل قطعة مقصوصة بقصة محددة وموثقة بقياسات حقيقية، علشان تشتري مرة وتلبسها سنين.' })}</p>
       </div>
       <div class="coll-grid">${catTiles}</div>

@@ -522,6 +522,7 @@ html[dir="rtl"] .marquee__track { animation-direction: reverse; }
 .shop-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
 .select {
   appearance: none; border: 1px solid var(--line); background: transparent; padding: 10px 34px 10px 12px;
+  min-width: 0; max-width: 100%;
   font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-radius: 0;
   background-image: linear-gradient(45deg, transparent 49%, currentColor 50%), linear-gradient(-45deg, transparent 49%, currentColor 50%);
   background-size: 5px 5px, 5px 5px; background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-repeat: no-repeat;
@@ -717,7 +718,14 @@ html[dir="rtl"] .drawer { transform: translateX(-101%); }
 .prose ul { margin-block: 14px; display: grid; gap: 8px; }
 .prose li { color: var(--muted); padding-inline-start: 18px; position: relative; }
 .prose li::before { content: '—'; position: absolute; inset-inline-start: 0; color: var(--taupe); }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: start; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; }
+.two-col > * { min-width: 0; }
+/* Bundle builder (/bundle): a native select sizes itself to its longest option,
+   so long product names used to widen the whole page on a phone. */
+#bundle-slots { grid-template-columns: minmax(0, 1fr); }
+#bundle-slots .panel { min-width: 0; }
+#bundle-slots .panel > div { min-width: 0; flex-wrap: wrap; }
+#bundle-slots .select { min-width: 0; max-width: 100%; }
 .faq-item { border-block-end: 1px solid var(--line); }
 .faq-item summary { list-style: none; cursor: pointer; padding-block: 20px; display: flex; justify-content: space-between; gap: 20px; font-size: 16px; }
 .faq-item summary::-webkit-details-marker { display: none; }
@@ -884,7 +892,7 @@ table.size-table th { font-family: var(--sans); font-size: 10px; letter-spacing:
   .checkout-grid { grid-template-columns: 1fr; }
   .summary-card { position: static; }
   .split { grid-template-columns: 1fr; }
-  .two-col { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
   .coll--tall, .coll--wide, .coll--third, .coll--half { grid-column: span 12; }
   .coll--tall, .coll--wide, .coll--third, .coll--half, .coll--full { aspect-ratio: auto; }
   .hero__meta { display: none; }

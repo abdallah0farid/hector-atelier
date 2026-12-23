@@ -75,5 +75,5 @@ export function bindFilms(root) {
 }
 
 export function filmPage() {
-  return {title:'Film Room | HECTOR ATELIER',html:`<div class="page-hero edit-mast"><div class="wrap"><div class="eyebrow">HECTOR ATELIER · 02</div><h1>${L({en:'The Film Room',ar:'أفلام هيكتور'})}</h1><p class="lede">${L({en:'Five short references for styling, tailoring and texture. These are stock samples, not HECTOR ATELIER footage or endorsements.',ar:'خمس عينات قصيرة للإلهام في التنسيق والخياطة والخامات. دي فيديوهات تجريبية من مكتبة، مش تصوير لهيكتور ولا إعلان من الموديلات.'})}</p></div></div><div class="wrap section film-grid">${FILMS.map(c=>filmCard(c.key)).join('')}</div>`};
+  return {title:'Film Room | HECTOR ATELIER',html:`<div class="page-hero edit-mast"><div class="wrap"><div class="eyebrow">HECTOR ATELIER · 02</div><h1>${L({en:'The Film Room',ar:'أفلام هيكتور'})}</h1><p class="lede">${L({en:'Five short references for styling, tailoring and texture.',ar:'خمس مشاهد قصيرة للإلهام في التنسيق والخياطة والخامات.'})}</p></div></div><div class="wrap section film-grid">${FILMS.map(c=>filmCard(c.key)).join('')}</div>`};
 }

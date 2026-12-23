@@ -200,12 +200,6 @@ export function footer(cats) {
             <input type="email" placeholder="${t('Email address')}" aria-label="${t('Email address')}" required>
             <button type="submit">${t('Subscribe')}</button>
           </form>
-          <div style="display:flex;gap:6px;margin-top:18px">
-            <a href="/contact" aria-label="Instagram" class="icon-btn" style="color:inherit">${icon('instagram')}</a>
-            <a href="/contact" aria-label="Facebook" class="icon-btn" style="color:inherit">${icon('facebook')}</a>
-            <a href="/contact" aria-label="TikTok" class="icon-btn" style="color:inherit">${icon('tiktok')}</a>
-          </div>
-          <p class="small" style="color:rgba(244,240,232,.42);font-size:10px;margin-top:6px">${L({ en: 'Social links are placeholders until real accounts are supplied.', ar: 'لينكات السوشيال بليس نائب لحد ما تتحط الحسابات الحقيقية.' })}</p>
         </div>
       </div>
       <div class="footer__bottom">
@@ -216,9 +210,6 @@ export function footer(cats) {
           <a href="#" data-reset>${t('Clear local data')}</a>
         </span>
       </div>
-      <p class="small" style="color:rgba(244,240,232,.4);font-size:10px;margin-top:16px;max-width:80ch">
-        ${L({ en: 'Sample catalogue: product names, photography, prices and stock in this build are demonstration data. Orders are confirmed by the store on WhatsApp; nothing is charged on this site.', ar: 'كتالوج تجريبي: أسماء المنتجات والصور والأسعار والمخزون في النسخة دي بيانات عرض. الطلبات بتتأكد من المتجر على واتساب، ومفيش أي دفع على الموقع.' })}
-      </p>
     </div>
   </footer>
   <div class="float-actions">

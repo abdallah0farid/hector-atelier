@@ -9,6 +9,45 @@ import { handlers } from './handlers.mjs';
 import { initInstall, updateInstallRoute } from './pwa.mjs';
 
 const app = document.getElementById('app');
+
+/* Arabic is the site's default language, so a page whose own title is written in
+   English still needs an Arabic tab title and share preview while the visitor
+   reads the site in Arabic. Pages whose titles already come from Arabic data
+   (products, categories, journal pieces, collections) are not listed here. */
+const AR_TITLES = {
+  '/shop': 'المجموعة',
+  '/collections': 'المجموعات',
+  '/new-arrivals': 'وصل حديثًا',
+  '/best-sellers': 'الأكثر مبيعًا',
+  '/edit': 'لوك بوك هيكتور',
+  '/films': 'أفلام هيكتور',
+  '/journal': 'مجلة هيكتور',
+  '/about': 'من نحن',
+  '/contact': 'كلّم الأتيليه',
+  '/faq': 'الأسئلة الشائعة',
+  '/size-guide': 'دليل المقاسات',
+  '/guarantee': 'وعدنا',
+  '/cart': 'السلة',
+  '/checkout': 'إتمام الطلب',
+  '/track': 'تابع طلبك',
+  '/account': 'حسابك',
+  '/wishlist': 'المفضلة',
+  '/search': 'البحث',
+  '/quiz': 'اعرف ستايلك',
+  '/members': 'نادي الأعضاء',
+  '/referral': 'رشّح صاحبك',
+  '/notifications': 'مركز التنبيهات',
+  '/drops': 'إصدارات مجدولة',
+  '/gift': 'بطاقات الهدايا',
+  '/bundle': 'كوّن إطلالتك',
+};
+
+function pageTitle(page, path) {
+  if (S.state.lang === 'ar' && AR_TITLES[path]) return `${AR_TITLES[path]} — HECTOR ATELIER`;
+  if (S.state.lang === 'ar' && path === '/404') return 'الصفحة مش موجودة — HECTOR ATELIER';
+  return page.title || 'HECTOR ATELIER';
+}
+
 app.setAttribute('tabindex', '-1');
 let ctx = null;
 let currentPage = null;
@@ -144,7 +183,7 @@ function router() {
   const page = match(path);
   document.body.classList.toggle('page-product', /^\/product\//.test(path));
   currentPage = page;
-  document.title = page.title || 'HECTOR ATELIER';
+  document.title = pageTitle(page, path);
   const desc = document.querySelector('meta[name="description"]');
   if (desc && page.description) desc.setAttribute('content', page.description);
 

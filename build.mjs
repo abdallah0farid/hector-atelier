@@ -236,7 +236,7 @@ write('/', template({
 }));
 
 write('/shop', template({
-  path: '/shop', title: 'Shop All — HECTOR ATELIER',
+  path: '/shop', title: 'المجموعة — HECTOR ATELIER',
   description: `Shop all ${products.length} pieces at HECTOR ATELIER: hoodies, sweatshirts, jackets, t-shirts, shirts, pants, sneakers and accessories in EGP.`,
   body: skel('The Collection', `All ${products.length} pieces in the atelier.`, 'المجموعة',`${products.length} قطعة في المتجر`) + staticCards(products),
 }));
@@ -244,7 +244,7 @@ write('/shop', template({
 for (const cat of categories) {
   const count = products.filter((p) => p.cat === cat.key).length;
   write(`/shop/${cat.key}`, template({
-    path: `/shop/${cat.key}`, title: `${cat.en} — HECTOR ATELIER`,
+    path: `/shop/${cat.key}`, title: `${cat.ar} — HECTOR ATELIER`,
     description: `${count} ${cat.en.toLowerCase()} from HECTOR ATELIER. ${cat.tagline.en} Prices in EGP, cash on delivery across Egypt.`,
     body: skel(cat.en, `${count} pieces. ${cat.tagline.en}`,cat.ar,`${count} قطع في القسم`) + staticCards(products.filter(p=>p.cat===cat.key)),
   }));
@@ -253,7 +253,7 @@ for (const cat of categories) {
   for (const g of groups) {
     const n = groupProducts.filter(p => p.sub.key === g.key).length;
     write(`/shop/${cat.key}/${g.key}`,template({
-      path:`/shop/${cat.key}/${g.key}`, title:`${g.en} | ${cat.en} — HECTOR ATELIER`,
+      path:`/shop/${cat.key}/${g.key}`, title:`${g.ar} | ${cat.ar} — HECTOR ATELIER`,
       description:`${n} ${g.en.toLowerCase()} at HECTOR ATELIER. Shop in EGP with cash on delivery across Egypt.`,
       body:skel(g.en,`${n} pieces in ${cat.en}.`,g.ar,`${n} قطع في قسم ${cat.ar}.`)+staticCards(groupProducts.filter(p=>p.sub.key===g.key)),
     }));
@@ -269,7 +269,7 @@ for (const p of products) {
     material: p.material.en,
   };
   write(`/product/${p.slug}`, template({
-    path: `/product/${p.slug}`, title: `${p.name.en} — HECTOR ATELIER`,
+    path: `/product/${p.slug}`, title: `${p.name.ar} — HECTOR ATELIER`,
     description: p.desc.en.slice(0, 158), image: p.img.a, jsonld: [ld],
     body: skel(p.name.en, `${p.desc.en} EGP ${p.price}.`,p.name.ar,`${p.desc.ar} ${p.price.toLocaleString('en-US')} ج.م`) + staticCards([p]),
   }));
@@ -313,28 +313,28 @@ for (const row of simple) {
   const arTitle = hasFlag ? row[4] : row[3];
   const arCopy = hasFlag ? row[5] : row[4];
   write(route, template({
-    path: route, title: `${title} — HECTOR ATELIER`, description, noindex: !!noindex,
+    path: route, title: `${arTitle || title} — HECTOR ATELIER`, description, noindex: !!noindex,
     body: skel(title, description, arTitle, arCopy) + (route === '/edit' ? staticLooks() : ''),
   }));
 }
 
 for (const c of C.COLLECTIONS) {
   write(`/collections/${c.key}`, template({
-    path: `/collections/${c.key}`, title: `${c.en} — HECTOR ATELIER`, description: c.line.en,
+    path: `/collections/${c.key}`, title: `${c.ar} — HECTOR ATELIER`, description: c.line.ar,
     body: skel(c.en, c.line.en, c.ar, c.line.ar),
   }));
 }
 
 for (const a of C.JOURNAL) {
   write(`/journal/${a.key}`, template({
-    path: `/journal/${a.key}`, title: `${a.en} — HECTOR ATELIER Journal`, description: a.dek.en,
+    path: `/journal/${a.key}`, title: `${a.ar} — مجلة هيكتور`, description: a.dek.ar,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.en, datePublished: a.date, author: { '@type': 'Organization', name: 'HECTOR ATELIER' } }],
     body: skel(a.en, a.dek.en, a.ar, a.dek.ar),
   }));
 }
 
 /* 404 + sitemap + robots */
-const notFound = template({ path: '/404', title: 'Not found — HECTOR ATELIER', description: 'This page has left the atelier.', noindex: true, body: skel('404', 'This page has left the atelier.') });
+const notFound = template({ path: '/404', title: 'الصفحة مش موجودة — HECTOR ATELIER', description: 'This page has left the atelier.', noindex: true, body: skel('404', 'This page has left the atelier.') });
 fs.writeFileSync(path.join(DIST, '404.html'), notFound);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

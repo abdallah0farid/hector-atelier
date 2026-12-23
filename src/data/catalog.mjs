@@ -375,7 +375,7 @@ export function buildCatalog() {
       if (totalStock === 0) status = 'sold-out';
 
       const sizeWord = isShoe ? 'EU sizes 39 to 46' : isAccessory ? 'one size' : 'XS to XXXL';
-      const sizeWordAr = isShoe ? 'مقاسات أوروبية من 39 إلى 46' : isAccessory ? 'مقاس واحد' : 'من XS إلى XXXL';
+      const sizeWordAr = isShoe ? 'بمقاسات أوروبية من 39 إلى 46' : isAccessory ? 'بمقاس واحد' : 'من XS إلى XXXL';
 
       const publicCat = cat.key === 'tshirts' ? 'shirts' : cat.key;
       products.push({
@@ -395,7 +395,7 @@ export function buildCatalog() {
         care: isShoe ? CARE_SHOES : CARE,
         desc: {
           en: `${nameEn} in ${matEn.toLowerCase()}. Cut ${fit.en.toLowerCase()} through the body. Available in ${sizeWord}.`,
-          ar: `${nameAr} من ${matAr}. بقصة ${fit.ar} على الجسم. متوفر بـ${sizeWordAr}.`,
+          ar: `${nameAr} من ${matAr}. بقصة ${fit.ar} على الجسم. متوفر ${sizeWordAr}.`,
         },
         colors,
         sizes,
